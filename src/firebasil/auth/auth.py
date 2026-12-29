@@ -275,7 +275,7 @@ class AuthClient:
         else:
             raise TypeError(f"Got unexpected response {type(result)}: {result}")
 
-    async def sign_in_with_custom_token(self, token: str):
+    async def sign_in_with_custom_token(self, token: str) -> SignInWithTokenUser:
         """
         Sign a user in with a custom token.
         """
@@ -286,7 +286,7 @@ class AuthClient:
             model=SignInWithTokenUser,
         )
 
-    async def refresh(self, refresh_token: str):
+    async def refresh(self, refresh_token: str) -> RefreshUser:
         """
         Trade a refresh token for a new ID token.
         """
@@ -302,7 +302,7 @@ class AuthClient:
             route_base=self.secure_token_route_base,
         )
 
-    async def sign_up(self, email: str, password: str):
+    async def sign_up(self, email: str, password: str) -> SignUpUser:
         """
         Sign up a new user.
         """
@@ -313,7 +313,9 @@ class AuthClient:
             model=SignUpUser,
         )
 
-    async def sign_in_with_password(self, email: str, password: str):
+    async def sign_in_with_password(
+        self, email: str, password: str
+    ) -> SignInWithPasswordUser:
         """
         Sign in with email and password.
         """
@@ -324,7 +326,7 @@ class AuthClient:
             model=SignInWithPasswordUser,
         )
 
-    async def sign_in_anonymous(self):
+    async def sign_in_anonymous(self) -> AnonymousUser:
         """
         Sign in anonymously.
         """
@@ -342,7 +344,7 @@ class AuthClient:
         provider_token: str,
         provider_id: str,
         return_idp_credential: bool,
-    ):
+    ) -> SignInWithOauthUser:
         """
         Sign in with an OAuth credential.
         """
@@ -361,7 +363,9 @@ class AuthClient:
             model=SignInWithOauthUser,
         )
 
-    async def get_associated_providers(self, email: str, continue_uri: str):
+    async def get_associated_providers(
+        self, email: str, continue_uri: str
+    ) -> EmailProviders:
         """
         Get OAuth providers associated with a given email.
         """
@@ -372,7 +376,9 @@ class AuthClient:
             model=EmailProviders,
         )
 
-    async def send_password_reset_email(self, email: str, locale: Optional[str] = None):
+    async def send_password_reset_email(
+        self, email: str, locale: Optional[str] = None
+    ) -> ResetResponse:
         """
         Send a password reset email to the given email.
 
@@ -388,7 +394,7 @@ class AuthClient:
             model=ResetResponse,
         )
 
-    async def verify_password_reset_code(self, reset_code: str):
+    async def verify_password_reset_code(self, reset_code: str) -> VerifyResetResponse:
         """
         Verify the code sent via a password reset email.
         """
@@ -399,7 +405,9 @@ class AuthClient:
             model=VerifyResetResponse,
         )
 
-    async def confirm_password_reset(self, reset_code: str, new_password: str):
+    async def confirm_password_reset(
+        self, reset_code: str, new_password: str
+    ) -> VerifyResetResponse:
         """
         Set a new password after the reset code is confirmed.
         """
@@ -415,7 +423,7 @@ class AuthClient:
         id_token: str,
         new_email: str,
         locale: Optional[str] = None,
-    ):
+    ) -> ChangeEmailResponse:
         """
         Change a user's email.
 
@@ -435,7 +443,9 @@ class AuthClient:
             model=ChangeEmailResponse,
         )
 
-    async def change_password(self, id_token: str, new_password: str):
+    async def change_password(
+        self, id_token: str, new_password: str
+    ) -> ChangePasswordResponse:
         """
         Change a user's password.
         """
@@ -457,7 +467,7 @@ class AuthClient:
         photo_url: Optional[str] = None,
         delete_display_name: bool = False,
         delete_photo: bool = False,
-    ):
+    ) -> UpdateProfileResponse:
         """
         Update or remove a user's display name and/or photo.
         """
@@ -480,7 +490,7 @@ class AuthClient:
             model=UpdateProfileResponse,
         )
 
-    async def get_user_data(self, id_token: str):
+    async def get_user_data(self, id_token: str) -> AccountInfo:
         """
         Get information about a user.
         """
@@ -494,7 +504,7 @@ class AuthClient:
     @experimental("Account linking is currently experimental.")
     async def link_account_with_email_and_password(
         self, id_token: str, email: str, password: str
-    ):
+    ) -> LinkAccountEmailResponse:
         """
         Associate an email and password with a given user.
         """
@@ -518,7 +528,7 @@ class AuthClient:
         provider_token: str,
         provider_id: str,
         return_idp_credential: bool,
-    ):
+    ) -> LinkAccountOauthResponse:
         """
         Associate an account with an OAuth credential.
         """
@@ -538,7 +548,9 @@ class AuthClient:
         )
 
     @experimental("OAuth provider support is currently experimental.")
-    async def unlink_provider(self, id_token: str, provider_ids: List[str]):
+    async def unlink_provider(
+        self, id_token: str, provider_ids: List[str]
+    ) -> UnlinkProviderResponse:
         """
         Unlink an account from the given provider IDs.
         """
@@ -553,7 +565,7 @@ class AuthClient:
         self,
         id_token: str,
         locale: Optional[str] = None,
-    ):
+    ) -> SendEmailVerificationResponse:
         """
         Send an email confirmation email to a user.
 
@@ -569,7 +581,9 @@ class AuthClient:
             model=SendEmailVerificationResponse,
         )
 
-    async def confirm_email_verification(self, code: str):
+    async def confirm_email_verification(
+        self, code: str
+    ) -> ConfirmEmailVerificationResponse:
         """
         Confirm the email verification code sent to the user.
         """
@@ -592,7 +606,7 @@ class AuthClient:
 
     # -- Emulator methods
 
-    async def emulator_clear_accounts(self, project_id: str):
+    async def emulator_clear_accounts(self, project_id: str) -> None:
         """
         Remove all user accounts.
 
@@ -603,7 +617,7 @@ class AuthClient:
         ) as response:
             await self._handle_request_error(response)
 
-    async def emulator_get_configuration(self, project_id: str):
+    async def emulator_get_configuration(self, project_id: str) -> EmulatorConfigurtion:
         """
         Get emulator configuration.
 
@@ -618,7 +632,7 @@ class AuthClient:
 
     async def emulator_update_configuration(
         self, project_id: str, allow_duplicate_emails: bool
-    ):
+    ) -> EmulatorConfigurtion:
         """
         Update the emulator configuration.
 
@@ -633,7 +647,7 @@ class AuthClient:
             result = await response.json()
             return EmulatorConfigurtion(**snakeify_dict_keys(result))
 
-    async def emulator_get_out_of_band_codes(self, project_id: str):
+    async def emulator_get_out_of_band_codes(self, project_id: str) -> EmulatorOobCodes:
         """
         Get out-of-band codes sent to an auth emulator.
 
@@ -646,7 +660,7 @@ class AuthClient:
             result = await response.json()
             return EmulatorOobCodes(**snakeify_dict_keys(result))
 
-    async def emulator_get_sms_codes(self, project_id: str):
+    async def emulator_get_sms_codes(self, project_id: str) -> EmulatorSmsCodes:
         """
         Get SMS verification codes sent to an auth emulator.
 
